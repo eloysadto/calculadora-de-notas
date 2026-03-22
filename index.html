@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Notas</title>
+    <!-- Importamos Tailwind CSS para los estilos de forma directa -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Oculta las flechas de los inputs numéricos para un diseño más limpio */
+        input[type="number"]::-webkit-inner-spin-button, 
+        input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+        input[type="number"] { -moz-appearance: textfield; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-100 py-8 px-4 font-sans text-slate-800">
+
+<div class="max-w-4xl mx-auto" id="app">
+    <header class="mb-8 text-center">
+        <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+            Calculadora y Analizador de Notas
+        </h1>
+        <p class="text-slate-600">Comprueba interactiva y visualmente si superas los mínimos exigidos en cada asignatura.</p>
+    </header>
+
+    <!-- TABS (PESTAÑAS) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 mb-6 bg-white p-2 rounded-xl shadow-sm">
+        <button id="btn-ondas" onclick="showTab('ondas')" class="tab-btn bg-indigo-600 text-white shadow-md py-3 px-2 rounded-lg font-medium text-sm transition-colors">Ondas y Electro.</button>
+        <button id="btn-metodos" onclick="showTab('metodos')" class="tab-btn text-slate-600 hover:bg-slate-50 py-3 px-2 rounded-lg font-medium text-sm transition-colors">Métodos Num.</button>
+        <button id="btn-quimica" onclick="showTab('quimica')" class="tab-btn text-slate-600 hover:bg-slate-50 py-3 px-2 rounded-lg font-medium text-sm transition-colors">Química</button>
+        <button id="btn-estadistica" onclick="showTab('estadistica')" class="tab-btn text-slate-600 hover:bg-slate-50 py-3 px-2 rounded-lg font-medium text-sm transition-colors">Estadística</button>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: ONDAS Y ELECTROMAGNETISMO             -->
+    <!-- ========================================== -->
+    <div id="tab-ondas" class="tab-content block">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold mb-4 flex items-center text-indigo-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-indigo-900"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Ingresa tus calificaciones
+                </h2>
+                <div id="ondas-inputs"></div>
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 mt-6">
+                    <p class="text-sm text-blue-800 font-mono text-center">Fórmula: CEC + CEF * (8.5 - CEC) / 8.5 + CL</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+                <h2 class="text-xl font-bold mb-6 text-slate-900">Análisis y Resultados</h2>
+                <div class="flex-1 space-y-4">
+                    <div id="ondas-status-cef" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Mínimo en Examen Final</p><p class="text-sm opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="ondas-status-teoria" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Mínimo en Teoría</p><p class="text-sm opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="ondas-status-final" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Aprobado General (50%)</p><p class="text-sm opacity-80 status-subtitle"></p></div>
+                    </div>
+                </div>
+                <div id="ondas-final-box" class="mt-6 p-6 rounded-xl border-2 text-center transition-colors">
+                    <p class="text-lg font-medium opacity-90 mb-1">Nota Final Oficial</p>
+                    <div id="ondas-final-val" class="text-5xl font-extrabold tracking-tight"></div>
+                    <p id="ondas-final-status" class="mt-2 font-bold uppercase tracking-wider"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: MÉTODOS NUMÉRICOS                     -->
+    <!-- ========================================== -->
+    <div id="tab-metodos" class="tab-content hidden">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold mb-4 flex items-center text-indigo-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-indigo-900"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Ingresa tus calificaciones
+                </h2>
+                <div id="metodos-input-prac"></div>
+                
+                <div class="mb-6 mt-8 border-t pt-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800">Parte Teórica (60%)</h3>
+                        <div class="flex bg-slate-100 rounded-lg p-1">
+                            <button id="btn-m-parciales" onclick="setMetodosEval(true)" class="px-3 py-1 text-sm rounded-md font-medium transition-colors bg-white shadow-sm text-indigo-700">Parciales</button>
+                            <button id="btn-m-global" onclick="setMetodosEval(false)" class="px-3 py-1 text-sm rounded-md font-medium transition-colors text-slate-500">Ex. Global</button>
+                        </div>
+                    </div>
+                    <div id="metodos-input-teoria-parciales" class="space-y-4"></div>
+                    <div id="metodos-input-teoria-global" class="hidden"></div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+                <h2 class="text-xl font-bold mb-6 text-slate-900">Análisis y Resultados</h2>
+                <div class="flex-1 space-y-4">
+                    <div id="metodos-status-prac" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Mínimo en Prácticas (40%)</p><p class="text-sm opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="metodos-status-teoria" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Mínimo en Teoría (60%)</p><p class="text-sm opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="metodos-status-final" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Aprobado General</p><p class="text-sm opacity-80 status-subtitle"></p></div>
+                    </div>
+                </div>
+                <div id="metodos-final-box" class="mt-6 p-6 rounded-xl border-2 text-center transition-colors">
+                    <p class="text-lg font-medium opacity-90 mb-1">Nota Final Oficial</p>
+                    <div id="metodos-final-val" class="text-5xl font-extrabold tracking-tight"></div>
+                    <p id="metodos-final-status" class="mt-2 font-bold uppercase tracking-wider"></p>
+                    <p id="metodos-warning" class="text-xs mt-2 opacity-80 hidden">*Tienes un 5 o más, pero incumples algún mínimo obligatorio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: QUÍMICA                               -->
+    <!-- ========================================== -->
+    <div id="tab-quimica" class="tab-content hidden">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold mb-4 flex items-center text-indigo-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-indigo-900"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Ingresa tus calificaciones (sobre 10)
+                </h2>
+
+                <div class="mb-6 border-b pb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800">Teoría (60%)</h3>
+                        <div class="flex bg-slate-100 rounded-lg p-1">
+                            <button id="btn-q-parciales" onclick="setQuimicaRuta('parciales')" class="px-3 py-1 text-sm rounded-md font-medium transition-colors bg-white shadow-sm text-indigo-700">Parciales</button>
+                            <button id="btn-q-final" onclick="setQuimicaRuta('final')" class="px-3 py-1 text-sm rounded-md font-medium transition-colors text-slate-500">Ex. Final</button>
+                        </div>
+                    </div>
+                    <div id="quimica-input-teoria-parciales" class="space-y-4"></div>
+                    <div id="quimica-input-teoria-final" class="hidden"></div>
+                </div>
+
+                <div class="mb-6 border-b pb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-800">Prác. de Aula y Tutorías (20%)</h3>
+                        <select id="q-dist-select" onchange="calculateAll()" class="text-sm border-gray-300 rounded-md shadow-sm bg-white border px-2 py-1 outline-none">
+                            <option value="10_10">PA 10% / TG 10%</option>
+                            <option value="15_5">PA 15% / TG 5%</option>
+                        </select>
+                    </div>
+                    <div id="quimica-input-pa-tg"></div>
+                </div>
+
+                <div>
+                    <h3 class="font-bold text-slate-800 mb-4">Prácticas de Laboratorio (20%)</h3>
+                    <div id="quimica-input-lab"></div>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+                <h2 class="text-xl font-bold mb-6 text-slate-900">Análisis y Resultados</h2>
+                <div class="flex-1 space-y-3">
+                    <div id="quimica-status-teoria" class="p-3 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold text-sm">Mínimo en Teoría</p><p class="text-xs opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="quimica-status-patg" class="p-3 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold text-sm">Mínimo en PA y TG</p><p class="text-xs opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="quimica-status-lab" class="p-3 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold text-sm">Mínimo en Laboratorio</p><p class="text-xs opacity-80 status-subtitle"></p></div>
+                    </div>
+                    <div id="quimica-status-final" class="p-3 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold text-sm">Aprobado General</p><p class="text-xs opacity-80 status-subtitle"></p></div>
+                    </div>
+                </div>
+                <div id="quimica-final-box" class="mt-6 p-6 rounded-xl border-2 text-center transition-colors">
+                    <p class="text-lg font-medium opacity-90 mb-1">Nota Final Oficial</p>
+                    <div id="quimica-final-val" class="text-5xl font-extrabold tracking-tight"></div>
+                    <p id="quimica-final-status" class="mt-2 font-bold uppercase tracking-wider"></p>
+                    <p id="quimica-warning" class="text-xs mt-2 opacity-80 hidden">*Tienes 5 o más, pero incumples mínimos de 4.0 en algún apartado.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- TAB: ESTADÍSTICA                           -->
+    <!-- ========================================== -->
+    <div id="tab-estadistica" class="tab-content hidden">
+        <div class="grid md:grid-cols-2 gap-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold mb-4 flex items-center text-indigo-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 mr-2 text-indigo-900"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    Ingresa tus calificaciones (sobre 10)
+                </h2>
+
+                <div class="flex justify-between items-center mb-6 bg-slate-100 rounded-lg p-1">
+                    <button id="btn-e-ordinaria" onclick="setEstadisticaMod('ordinaria')" class="flex-1 px-3 py-2 text-sm rounded-md font-medium transition-colors bg-white shadow-sm text-indigo-700">Ord. / Junio</button>
+                    <button id="btn-e-enero" onclick="setEstadisticaMod('enero')" class="flex-1 px-3 py-2 text-sm rounded-md font-medium transition-colors text-slate-500">Enero / Ev. Diferenciada</button>
+                </div>
+
+                <div id="estadistica-input-exlab"></div>
+                <div id="estadistica-input-cont"></div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+                <h2 class="text-xl font-bold mb-6 text-slate-900">Análisis y Resultados</h2>
+                <div class="flex-1 space-y-4">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                        <p class="text-sm text-blue-800 font-medium mb-2">Desglose de pesos:</p>
+                        <ul id="estadistica-pesos-list" class="text-sm text-blue-700 space-y-1 ml-4 list-disc">
+                            <!-- Se rellena por JS -->
+                        </ul>
+                        <p class="text-xs text-blue-600 mt-3 italic">No se especifican notas mínimas por parte en esta asignatura, basta con que la media alcance el 5.0.</p>
+                    </div>
+
+                    <div id="estadistica-status-final" class="p-4 rounded-lg border flex items-start">
+                        <div class="status-icon"></div>
+                        <div><p class="font-semibold">Aprobado General</p><p class="text-sm opacity-80 status-subtitle">Requisito: Nota Ponderada ≥ 5.0</p></div>
+                    </div>
+                </div>
+
+                <div id="estadistica-final-box" class="mt-6 p-6 rounded-xl border-2 text-center transition-colors">
+                    <p class="text-lg font-medium opacity-90 mb-1">Nota Final Oficial</p>
+                    <div id="estadistica-final-val" class="text-5xl font-extrabold tracking-tight"></div>
+                    <p id="estadistica-final-status" class="mt-2 font-bold uppercase tracking-wider"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPT PRINCIPAL: LÓGICA DE LA CALCULADORA -->
+<script>
+    // ESTADO DE VARIABLES GLOBALES PARA VISTAS
+    let metodosEvalContinua = true;
+    let quimicaRuta = 'parciales';
+    let estadisticaMod = 'ordinaria';
+
+    // ICONOS SVG
+    const iconSuccess = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-green-500 inline-block mr-2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`;
+    const iconError = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 text-red-500 inline-block mr-2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>`;
+
+    // GENERADOR DE COMPONENTES DE INPUT (Reemplaza al RangeInput de React)
+    function createInputHTML(id, label, max, value, desc) {
+        return `
+        <div class="mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+            <div class="flex justify-between items-center mb-2">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700">${label}</label>
+                    ${desc ? `<p class="text-xs text-slate-500 mt-1">${desc}</p>` : ''}
+                </div>
+                <input type="number" id="${id}-num" data-sync="${id}-range" value="${value}" min="0" max="${max}" step="0.1" class="sync-input w-20 text-right p-1 border rounded font-mono text-lg font-bold text-indigo-700">
+            </div>
+            <input type="range" id="${id}-range" data-sync="${id}-num" value="${value}" min="0" max="${max}" step="0.1" class="sync-input w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600">
+            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span>0</span><span>Máx: ${max}</span>
+            </div>
+        </div>`;
+    }
+
+    // RENDERIZAR TODOS LOS INPUTS EN EL HTML
+    function initInputs() {
+        // Ondas
+        document.getElementById('ondas-inputs').innerHTML = 
+            createInputHTML('o-cec', 'Evaluación Continua (CEC)', 4, 2.0, 'Suma de pruebas objetivas (≥3/10) y participación.') +
+            createInputHTML('o-cef', 'Examen Final (CEF)', 8.5, 4.0, 'Nota del examen global.') +
+            createInputHTML('o-cl', 'Prácticas de Laboratorio (CL)', 1.5, 1.0, 'Asistencia obligatoria (o examen específico).');
+
+        // Métodos
+        document.getElementById('metodos-input-prac').innerHTML = createInputHTML('m-prac', 'Prácticas de Laboratorio (40%)', 10, 5.0, '30% Ejercicios + 10% Informe/Examen.');
+        document.getElementById('metodos-input-teoria-parciales').innerHTML = 
+            createInputHTML('m-p1', 'Parcial 1', 10, 5.0, 'Mínimo 3.5 para no ir al global.') +
+            createInputHTML('m-p2', 'Parcial 2', 10, 5.0, 'Mínimo 3.5 requerido.');
+        document.getElementById('metodos-input-teoria-global').innerHTML = createInputHTML('m-glob', 'Examen Global', 10, 5.0, 'Mínimo 3.5 requerido.');
+
+        // Química
+        document.getElementById('quimica-input-teoria-parciales').innerHTML = 
+            createInputHTML('q-p1', 'Primer Parcial (20%)', 10, 5.0, 'Mínimo 4.0. Si es menor, debes ir al final.') +
+            createInputHTML('q-p2', 'Segundo Parcial (40%)', 10, 5.0, 'Mínimo 4.0.');
+        document.getElementById('quimica-input-teoria-final').innerHTML = createInputHTML('q-fin', 'Examen Final (60%)', 10, 5.0, 'Mínimo 4.0 en el examen global.');
+        document.getElementById('quimica-input-pa-tg').innerHTML = 
+            createInputHTML('q-pa', 'Prácticas de Aula (PA)', 10, 5.0, 'Mínimo 4.0.') +
+            createInputHTML('q-tg', 'Tutorías Grupales (TG)', 10, 5.0, 'Mínimo 4.0.');
+        document.getElementById('quimica-input-lab').innerHTML = 
+            createInputHTML('q-slab', 'Seguimiento Laboratorio (8%)', 10, 5.0, 'Mínimo 4.0.') +
+            createInputHTML('q-elab', 'Prueba Escrita Lab (12%)', 10, 5.0, 'Mínimo 4.0.');
+
+        // Estadística
+        document.getElementById('estadistica-input-exlab').innerHTML = 
+            createInputHTML('e-ex', 'Examen Teórico-Práctico (Nota Examen)', 10, 5.0, 'Nota del examen final.') +
+            createInputHTML('e-lab', 'Prácticas de Laboratorio (20%)', 10, 5.0, 'Examen sobre paquete estadístico.');
+        document.getElementById('estadistica-input-cont').innerHTML = createInputHTML('e-cont', 'Evaluación Continua (10%)', 10, 5.0, 'Trabajo autónomo y grupal durante el curso.');
+
+        // AGREGAR EVENT LISTENERS A TODOS LOS INPUTS
+        document.querySelectorAll('.sync-input').forEach(el => {
+            el.addEventListener('input', (e) => {
+                const targetId = e.target.getAttribute('data-sync');
+                if (targetId) document.getElementById(targetId).value = e.target.value;
+                calculateAll();
+            });
+        });
+    }
+
+    // UTILIDADES DE INTERFAZ
+    function getVal(id) { return parseFloat(document.getElementById(id + '-num').value) || 0; }
+    
+    function setStatus(id, isSuccess, subtitle) {
+        const el = document.getElementById(id);
+        el.className = `p-4 rounded-lg border flex items-start ${isSuccess ? 'bg-green-50 border-green-200' : 'bg-red-50 border-red-200'}`;
+        el.querySelector('.status-icon').innerHTML = isSuccess ? iconSuccess : iconError;
+        if(subtitle) el.querySelector('.status-subtitle').innerHTML = subtitle;
+    }
+
+    function setFinalBox(id, isSuccess, nota) {
+        const box = document.getElementById(id + '-box');
+        box.className = `mt-6 p-6 rounded-xl border-2 text-center transition-colors ${isSuccess ? 'bg-green-500 border-green-600 text-white' : 'bg-red-50 border-red-300 text-red-800'}`;
+        document.getElementById(id + '-val').textContent = nota.toFixed(2);
+        document.getElementById(id + '-status').textContent = isSuccess ? '¡Aprobado!' : 'Suspenso';
+    }
+
+    function toggleBtnStyle(btnId, isActive) {
+        const btn = document.getElementById(btnId);
+        if(isActive) {
+            btn.className = "px-3 py-1 text-sm rounded-md font-medium transition-colors bg-white shadow-sm text-indigo-700 flex-1";
+        } else {
+            btn.className = "px-3 py-1 text-sm rounded-md font-medium transition-colors text-slate-500 flex-1 hover:bg-slate-200";
+        }
+    }
+
+    // PESTAÑAS
+    function showTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.getElementById('tab-' + tabId).classList.remove('hidden');
+        
+        document.querySelectorAll('.tab-btn').forEach(el => {
+            el.className = "tab-btn text-slate-600 hover:bg-slate-50 py-3 px-2 rounded-lg font-medium text-sm transition-colors";
+        });
+        document.getElementById('btn-' + tabId).className = "tab-btn bg-indigo-600 text-white shadow-md py-3 px-2 rounded-lg font-medium text-sm transition-colors";
+    }
+
+    // CAMBIOS DE ESTADO (BOTONES SELECTORES)
+    function setMetodosEval(isContinua) {
+        metodosEvalContinua = isContinua;
+        toggleBtnStyle('btn-m-parciales', isContinua);
+        toggleBtnStyle('btn-m-global', !isContinua);
+        document.getElementById('metodos-input-teoria-parciales').classList.toggle('hidden', !isContinua);
+        document.getElementById('metodos-input-teoria-global').classList.toggle('hidden', isContinua);
+        calculateAll();
+    }
+
+    function setQuimicaRuta(ruta) {
+        quimicaRuta = ruta;
+        toggleBtnStyle('btn-q-parciales', ruta === 'parciales');
+        toggleBtnStyle('btn-q-final', ruta === 'final');
+        document.getElementById('quimica-input-teoria-parciales').classList.toggle('hidden', ruta !== 'parciales');
+        document.getElementById('quimica-input-teoria-final').classList.toggle('hidden', ruta === 'parciales');
+        calculateAll();
+    }
+
+    function setEstadisticaMod(mod) {
+        estadisticaMod = mod;
+        toggleBtnStyle('btn-e-ordinaria', mod === 'ordinaria');
+        toggleBtnStyle('btn-e-enero', mod === 'enero');
+        document.getElementById('estadistica-input-cont').classList.toggle('hidden', mod !== 'ordinaria');
+        
+        const labelExamen = mod === 'ordinaria' ? 'Examen Teórico-Práctico (70%)' : 'Examen Teórico-Práctico (80%)';
+        document.querySelector('#estadistica-input-exlab div:nth-child(1) label').textContent = labelExamen;
+        calculateAll();
+    }
+
+    // LÓGICA DE CÁLCULO PRINCIPAL
+    function calculateAll() {
+        // --- 1. ONDAS ---
+        let o_cec = getVal('o-cec'), o_cef = getVal('o-cef'), o_cl = getVal('o-cl');
+        let o_final = o_cec + o_cef * (8.5 - o_cec) / 8.5 + o_cl;
+        let o_teoria = o_final - o_cl;
+        
+        let o_passCef = o_cef >= 2.5;
+        let o_passTeoria = o_teoria >= 3.5;
+        let o_passFinal = o_final >= 5.0;
+        let o_aprobado = o_passCef && o_passTeoria && o_passFinal;
+
+        setStatus('ondas-status-cef', o_passCef, `Requisito: CEF ≥ 2.5 | Actual: ${o_cef.toFixed(2)}`);
+        setStatus('ondas-status-teoria', o_passTeoria, `Requisito: Final - CL ≥ 3.5 | Actual: ${o_teoria.toFixed(2)}`);
+        setStatus('ondas-status-final', o_passFinal, `Requisito: Nota Final ≥ 5.0`);
+        setFinalBox('ondas-final', o_aprobado, o_final);
+
+        // --- 2. MÉTODOS ---
+        let m_prac = getVal('m-prac'), m_p1 = getVal('m-p1'), m_p2 = getVal('m-p2'), m_glob = getVal('m-glob');
+        let m_teoria = metodosEvalContinua ? (m_p1 + m_p2) / 2 : m_glob;
+        let m_passTeoria = metodosEvalContinua ? (m_p1 >= 3.5 && m_p2 >= 3.5) : (m_glob >= 3.5);
+        let m_passPrac = m_prac >= 3.5;
+        let m_final = (m_prac * 0.4) + (m_teoria * 0.6);
+        let m_passFinal = m_final >= 5.0;
+        let m_aprobado = m_passTeoria && m_passPrac && m_passFinal;
+
+        setStatus('metodos-status-prac', m_passPrac, `Requisito: ≥ 3.5 | Actual: ${m_prac.toFixed(2)}`);
+        
+        let subT = metodosEvalContinua ? `Req: P1 ≥ 3.5 Y P2 ≥ 3.5 | Act: P1(${m_p1.toFixed(1)}) P2(${m_p2.toFixed(1)})` : `Req: Examen Global ≥ 3.5 | Act: ${m_glob.toFixed(1)}`;
+        setStatus('metodos-status-teoria', m_passTeoria, subT);
+        setStatus('metodos-status-final', m_passFinal, `Requisito: Media ponderada ≥ 5.0`);
+        setFinalBox('metodos-final', m_aprobado, m_final);
+        document.getElementById('metodos-warning').style.display = (!m_aprobado && m_final >= 5) ? 'block' : 'none';
+
+        // --- 3. QUÍMICA ---
+        let q_p1 = getVal('q-p1'), q_p2 = getVal('q-p2'), q_fin = getVal('q-fin');
+        let q_pa = getVal('q-pa'), q_tg = getVal('q-tg'), q_slab = getVal('q-slab'), q_elab = getVal('q-elab');
+        let q_dist = document.getElementById('q-dist-select').value;
+        
+        let q_passTeoria = quimicaRuta === 'parciales' ? (q_p1 >= 4.0 && q_p2 >= 4.0) : (q_fin >= 4.0);
+        let q_passPA = q_pa >= 4.0, q_passTG = q_tg >= 4.0;
+        let q_passLab = q_slab >= 4.0 && q_elab >= 4.0;
+        
+        let q_pesoPA = q_dist === '10_10' ? 0.10 : 0.15;
+        let q_pesoTG = q_dist === '10_10' ? 0.10 : 0.05;
+        
+        let q_notaTeoria = quimicaRuta === 'parciales' ? (q_p1 * 0.20 + q_p2 * 0.40) : (q_fin * 0.60);
+        let q_final = q_notaTeoria + (q_pa * q_pesoPA) + (q_tg * q_pesoTG) + (q_slab * 0.08) + (q_elab * 0.12);
+        let q_aprobado = q_passTeoria && q_passPA && q_passTG && q_passLab && q_final >= 5.0;
+
+        setStatus('quimica-status-teoria', q_passTeoria, `Requisito: ≥ 4.0 en cada examen realizado.`);
+        setStatus('quimica-status-patg', q_passPA && q_passTG, `Requisito: PA ≥ 4.0 Y TG ≥ 4.0`);
+        setStatus('quimica-status-lab', q_passLab, `Requisito: Seguimiento ≥ 4.0 Y Examen Lab ≥ 4.0`);
+        setStatus('quimica-status-final', q_final >= 5.0, `Requisito: Nota Ponderada ≥ 5.0`);
+        setFinalBox('quimica-final', q_aprobado, q_final);
+        document.getElementById('quimica-warning').style.display = (!q_aprobado && q_final >= 5) ? 'block' : 'none';
+
+        // --- 4. ESTADÍSTICA ---
+        let e_ex = getVal('e-ex'), e_lab = getVal('e-lab'), e_cont = getVal('e-cont');
+        let e_pesoExamen = estadisticaMod === 'ordinaria' ? 0.70 : 0.80;
+        let e_pesoContinua = estadisticaMod === 'ordinaria' ? 0.10 : 0.0;
+        
+        let e_final = (e_ex * e_pesoExamen) + (e_lab * 0.20) + (e_cont * e_pesoContinua);
+        let e_aprobado = e_final >= 5.0;
+
+        document.getElementById('estadistica-pesos-list').innerHTML = `
+            <li>Teoría: ${e_pesoExamen * 100}%</li>
+            <li>Prácticas: 20%</li>
+            ${estadisticaMod === 'ordinaria' ? '<li>Evaluación Continua: 10%</li>' : ''}
+        `;
+        setStatus('estadistica-status-final', e_aprobado, `Requisito: Nota Ponderada ≥ 5.0`);
+        setFinalBox('estadistica-final', e_aprobado, e_final);
+    }
+
+    // INICIALIZACIÓN
+    window.onload = function() {
+        initInputs();
+        calculateAll();
+    };
+
+</script>
+</body>
+</html>
